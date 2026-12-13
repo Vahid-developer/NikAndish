@@ -1,7 +1,7 @@
-
 import Container from "../components/common/Container";
 import SectionTitle from "../components/common/SectionTitle";
 import CourseCard from "../components/ui/CourseCard";
+import WaveDivider from "../components/common/WaveDivider";
 
 import reactImg from "../assets/images/react-course.png";
 import uiuxImg from "../assets/images/ui-ux-course.png";
@@ -63,32 +63,44 @@ const courses = [
 
 function CoursesSection() {
   return (
-    <section id="courses" className="bg-white py-20">
-      <Container>
-        <SectionTitle
-          title="دوره‌های آموزشی"
-          description="با بهترین دوره‌ها، مهارت‌های خودت رو توسعه بده و آینده‌ات رو بساز."
-        />
+    <section
+      id="courses"
+      className="relative overflow-hidden bg-white py-12 sm:py-16 lg:py-20"
+    >
+      <div className="relative z-10">
+        <Container>
+          <SectionTitle
+            title="دوره‌های آموزشی"
+            description="با بهترین دوره‌ها، مهارت‌های خودت رو توسعه بده و آینده‌ات رو بساز."
+          />
 
-        <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {courses.map((course) => (
-            <CourseCard
-              key={course.id}
-              title={course.title}
-              instructor={course.instructor}
-              price={course.price}
-              image={course.image}
-              rating={course.rating}
-            />
-          ))}
-        </div>
+          {/* Courses Grid */}
+          <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:grid-cols-2 sm:gap-6 lg:mt-12 lg:grid-cols-3 lg:gap-8">
+            {courses.map((course) => (
+              <CourseCard
+                key={course.id}
+                title={course.title}
+                instructor={course.instructor}
+                price={course.price}
+                image={course.image}
+                rating={course.rating}
+              />
+            ))}
+          </div>
 
-        <div className="mt-12 flex justify-center">
-          <button className="rounded-xl bg-blue-600 px-8 py-3 font-semibold text-white shadow-lg transition hover:-translate-y-1 hover:bg-blue-700">
-            مشاهده همه دوره‌ها
-          </button>
-        </div>
-      </Container>
+          {/* View All Button */}
+          <div className="mt-8 flex justify-center sm:mt-10 lg:mt-12">
+            <button
+              type="button"
+              className="w-full rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-blue-700 sm:w-auto sm:px-8 sm:text-base"
+            >
+              مشاهده همه دوره‌ها
+            </button>
+          </div>
+        </Container>
+      </div>
+
+      <WaveDivider fill="#f9fafb" />
     </section>
   );
 }
