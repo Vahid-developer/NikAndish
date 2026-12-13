@@ -1,16 +1,30 @@
+
 @import "tailwindcss";
 
+/* معرفی فونت وزیرمتن */
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("./assets/font/Vazirmatn[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* تنظیمات پایه */
 * {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
+  direction: rtl;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  font-family: Arial, sans-serif;
+  font-family: "Vazirmatn", sans-serif;
+  direction: rtl;
+  text-align: right;
 }
